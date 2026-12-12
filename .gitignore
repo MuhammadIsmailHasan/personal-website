@@ -1,0 +1,30 @@
+# Private: CV, source material and planning notes
+docs/reference/
+docs/design/design-brief.md
+
+# Rejected drafts. Only the approved direction is public
+design/explorations/*
+!design/explorations/banner-a-glass-stack.png
+
+# Secrets and personal settings
+.env*
+!.env.example
+*.pem
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# Logs and system files
+*.log
+.DS_Store
