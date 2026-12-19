@@ -2,7 +2,7 @@
 
 The personal website of Muhammad Ismail Hasan, a full-stack developer in East Java, Indonesia. It is a single page with my projects, experience, skills, education and contact details.
 
-**Status:** The design is ready. The website itself is not built yet.
+**Status:** The design is approved and the first version of the website is built.
 
 ![Desktop banner with the name, role and a three-layer stack showing interface, API and database](design/explorations/banner-a-glass-stack.png)
 
@@ -21,9 +21,20 @@ The written rules behind the screens:
 - [Component specs](docs/design/component-specs.md): how each part looks and behaves
 - [UI guidelines](docs/design/ui-guidelines.md): layout, wording and accessibility
 
-## Planned technology
+## Technology
 
 Next.js, TypeScript and Tailwind CSS. The accessibility target is WCAG 2.1 AA.
+
+## Run it locally
+
+You need Node.js 20.9 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
 
 ## Folders
 
@@ -31,7 +42,8 @@ Next.js, TypeScript and Tailwind CSS. The accessibility target is WCAG 2.1 AA.
 | --- | --- |
 | `design/` | Design source file, made in FigCraft, and exported images |
 | `docs/design/` | Design decisions and specs |
-| `src/` | Website code, added when development starts |
+| `src/` | Website code |
+| `public/` | Images used by the website |
 
 ## Contact
 

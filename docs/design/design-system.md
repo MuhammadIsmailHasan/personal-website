@@ -27,13 +27,11 @@ Every color, text size, spacing, radius, border width and fixed size in the comp
 | `surface/control` | White at 85% | Secondary buttons |
 | `surface/menu` | White at 95% | Open mobile menu |
 | `surface/solid` | `#FFFFFF` | Focused links and cards |
-| `surface/tag` | `#DDD2FF` | Technology tags, hover background |
+| `surface/tag` | `#DDD2FF` at 70% | Technology tags, hover background |
 | `border/glass` | White at 90% | Panel and card edges |
 | `border/timeline` | `#A08CE6` | Experience timeline line |
 | `border/divider` | `#11132A` at 10% | Dividers |
 | `border/focus` | `#5B3BD1` | Keyboard focus ring |
-| `action/primary` | `#11132A` | Primary button |
-| `action/primary-hover` | `#2A2D4F` | Primary button hover |
 | `gradient/start`, `gradient/end` | `#6A3FE0`, `#2558C8` | Role text only, left to right |
 
 The colors of the glass stack illustration belong to that artwork. Do not use them elsewhere.
@@ -90,8 +88,11 @@ Each size and line height has a variable, such as `display/size` and `display/li
 | `size/project-image` | 144 mobile, 268 desktop | Project image height, about 2:1 |
 | `size/featured-image-width`, `size/featured-image-height` | 640, 320 | Featured project image, desktop |
 | `size/panel-image` | 156 mobile, 200 desktop | Image in the project panel |
-| `size/project-panel` | 960 | Project panel width, desktop |
+| `size/project-panel` | 1120 | Project panel width, desktop |
 | `size/panel-media` | 400 | Left column of the project panel, desktop |
+| `size/control` | 48 | Minimum height of buttons and links |
+| `size/glass-stack` | 225 mobile, 450 desktop | Banner illustration width |
+| `size/content` | 1280 | Maximum content width |
 | `size/date-column` | 200 | Experience dates, desktop |
 | `size/skill-column` | 240 | Skill group names, desktop |
 | `size/number-box` | 40 | Section number |
@@ -106,7 +107,26 @@ Each size and line height has a variable, such as `display/size` and `display/li
 | --- | --- | --- | --- |
 | Panel glass | 32 | 20, 48, `#3A3F7A` at 10% | Section panels |
 | Card glass | 24 | 8, 24, `#3A3F7A` at 8% | Navigation, cards |
-| Control shadow | None | 4, 12, `#3A3F7A` at 12% | Secondary buttons |
+| Control shadow | None | 4, 12, `#3A3F7A` at 12% | Secondary buttons, tags, small glass parts |
+
+Background glows use a layer blur of 120 (`blur/glow`).
+
+### Liquid glass
+
+Every surface uses the same liquid glass, modeled on iOS: a translucent fill, a blurred and saturated backdrop, and rim light along the edges.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `liquid/rim` | Inner 1,1 `#FFFFFF` 80%; inner −1,−1 `#FFFFFF` 35%; inner glow 16 `#FFFFFF` 15% | Rim light at rest |
+| `liquid/rim-hover` | Inner 1,1 `#FFFFFF`; inner −1,−1 `#FFFFFF` 60%; inner glow 24 `#FFFFFF` 30% | Rim light on hover |
+| `liquid/saturate` | 180% | Backdrop saturation |
+| `liquid/lens-scale` | 1.05 | Hover swell for buttons and tags |
+
+Sizes: panel (panel blur and shadow), card (card blur and shadow), control (card blur, control shadow). The fill color comes from the surface tokens.
+
+Hover: buttons and tags swell like a lens and button text turns `text/accent` (`liquid/lens-scale`); cards lift by `space/2xs` and clear to `surface/control`; navigation links show a glass pill. All brighten to `liquid/rim-hover`.
+
+Buttons and tags are clear glass, with no color fill. The primary button is told apart by `font/strong` (700) text and the stronger edge: `liquid/rim-hover` and the card glass shadow at rest. Tags use `surface/panel` with `text/tag` text and take a `surface/tag` tint on hover. `surface/tag` is lavender at 70%.
 
 ## Breakpoints
 
@@ -116,7 +136,7 @@ Each size and line height has a variable, such as `display/size` and `display/li
 | Tablet | 768 | Mobile |
 | Desktop | 1024 | Desktop |
 
-Content is at most 1280 wide.
+Content is at most `size/content` wide.
 
 ## Motion
 
@@ -140,7 +160,10 @@ Define each token once in the Tailwind theme, with the same name as in the desig
 | `size/number-box` | `--spacing-size-number-box` | `size-size-number-box` |
 | `radius/large` | `--radius-large` | `rounded-large` |
 | Card glass shadow | `--shadow-card-glass` | `shadow-card-glass` |
+| Liquid glass | `--liquid-*` in `:root` | `liquid-panel`, `liquid-card`, `liquid-control`, `liquid-lens`, `liquid-lift`, `liquid-pill` |
 | Card glass blur | `--blur-card-glass` | `backdrop-blur-card-glass` |
+| `size/content` | `--container-content` | `max-w-content` |
+| `border/width`, `border/focus-width` | `--border-width`, `--border-focus-width` | Used by the `glass-panel`, `glass-card`, `border-divider` and `focus-ring` utilities |
 
 - Keep the `space-` prefix. A theme variable named `--spacing-md` can change what Tailwind's own `max-w-md` means.
 - For tokens with two values, the theme uses the mobile value and changes it once at the desktop breakpoint. Components do not repeat it.
@@ -161,4 +184,3 @@ Lowest calculated ratio on a section panel over the page background and both glo
 | `gradient/start` | 4.84:1 |
 | `gradient/end` | 4.97:1 |
 | `text/tag` on `surface/tag` | 7.92:1 |
-| `text/on-dark` on `action/primary-hover` | 13.23:1 |

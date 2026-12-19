@@ -7,9 +7,14 @@ Source: the Components page of `design/personal-website.figcraft`. Component and
 ## Shared rules
 
 - Focus: 3 px `border/focus` ring outside the element, shown for keyboard use only.
-- Hover changes use the Quick motion token.
+- Every surface uses liquid glass from the design system: panels, cards, navigation, menu, project panel, buttons, tags, number boxes and diagram boxes.
+- Hover changes use the Quick motion token:
+  - Buttons and tags: swell like a lens (`liquid/lens-scale`) and the rim brightens. Both button types turn `surface/control` with `text/accent` text. Tags take a `surface/tag` tint.
+  - Cards (project, contact): lift by `space/2xs`, clear to `surface/control` and the rim brightens. The lift is off with reduced motion.
+  - Navigation links: a glass pill appears behind the text, which turns `text/primary`. The site name turns `text/accent`.
+- The navigation is always the same glass card, inside the content width, 16 px below the top of the screen. A soft fade from `background/start` covers the top 32 px (`space/xl`) of the screen, so content scrolling into the gap above the card fades out instead of showing. Once scrolled, the card turns `surface/menu` so its text stays readable.
 - Interactive elements are at least 48 px high.
-- Links to other sites open in the same tab.
+- Links to other sites open in a new tab. Screen readers hear "opens in a new tab". Links inside the page open in the same tab.
 - Mobile variants are the default. Desktop variants apply from 1024 px.
 
 ## Button

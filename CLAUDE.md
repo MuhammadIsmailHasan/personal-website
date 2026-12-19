@@ -4,7 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-Design phase. There is no application code or build tooling yet. The site will use Next.js, TypeScript and Tailwind CSS.
+Design approved. The site is built with Next.js 16 (App Router), TypeScript and Tailwind CSS 4.
+
+This Next.js version differs from older ones. Read the guide in `node_modules/next/dist/docs/` before using a Next.js API (see `AGENTS.md`).
+
+## Commands
+
+- `npm run dev`: development server
+- `npm run build`: production build, also type-checks
+- `npm run lint`: ESLint
+
+## Code structure
+
+- `src/app/globals.css`: every design token, in the Tailwind `@theme`. Desktop values override at 1024 px in one media query. Shared surfaces and the focus ring are `@utility` classes there.
+- `src/content/site.ts`: all text on the site. Change copy here, not in components.
+- `src/components/`: one file per page part. `Projects.tsx` owns the project panel: a native `<dialog>` kept in step with `?project=<slug>` through the History API.
 
 ## Where things go
 
@@ -13,7 +27,8 @@ Design phase. There is no application code or build tooling yet. The site will u
 | `docs/design/` | Written decisions: brief, tokens, component specs, guidelines | Design files, exports, code |
 | `docs/reference/` | Source material from the user: CV, reference image, project screenshots | Decisions, production assets |
 | `design/` | FigCraft files (`.figcraft`) and their exports | Written specs, code |
-| `src/` (not created yet) | Production code | Design files. Never import from `design/` |
+| `src/` | Production code | Design files. Never import from `design/` |
+| `public/` | Images served by the site | Private source material |
 
 `design/personal-website.figcraft` is the main file, with pages for the design system, components and screens. `design/explorations/` holds drafts. The other `design/` folders hold exports from the main file.
 
