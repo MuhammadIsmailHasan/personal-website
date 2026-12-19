@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from docs/design/design-system.md.
+ * Two-value tokens use the mobile value here and change once at the desktop
+ * breakpoint below. Components never repeat those values.
+ */
+@theme {
+  /* Remove Tailwind's default colors so only design tokens exist. */
+  --color-*: initial;
+  --color-transparent: transparent;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Color */
+  --color-text-primary: #11132a;
+  --color-text-secondary: #3f435f;
+  --color-text-tertiary: #555a78;
+  --color-text-accent: #5b3bd1;
+  --color-text-on-dark: #ffffff;
+  --color-text-tag: #3b2a86;
+  --color-background-start: #f5f5fb;
+  --color-background-end: #e7e9f5;
+  --color-background-glow-lavender: #c9b8ff99;
+  --color-background-glow-blue: #b5cdff8c;
+  --color-background-overlay: #11132a80;
+  --color-surface-panel: #ffffff66;
+  --color-surface-card: #ffffff99;
+  --color-surface-control: #ffffffd9;
+  --color-surface-menu: #fffffff2;
+  --color-surface-solid: #ffffff;
+  --color-surface-tag: #ddd2ffb3;
+  --color-border-glass: #ffffffe6;
+  --color-border-timeline: #a08ce6;
+  --color-border-divider: #11132a1a;
+  --color-border-focus: #5b3bd1;
+  --color-gradient-start: #6a3fe0;
+  --color-gradient-end: #2558c8;
+
+  /* Typography (mobile values) */
+  --text-display: 44px;
+  --text-display--line-height: 48px;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 700;
+  --text-heading: 32px;
+  --text-heading--line-height: 40px;
+  --text-heading--letter-spacing: -0.03em;
+  --text-heading--font-weight: 700;
+  --text-role: 26px;
+  --text-role--line-height: 32px;
+  --text-role--letter-spacing: -0.03em;
+  --text-role--font-weight: 600;
+  --text-title: 22px;
+  --text-title--line-height: 28px;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 600;
+  --text-body-large: 18px;
+  --text-body-large--line-height: 28px;
+  --text-body-large--font-weight: 400;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-label: 16px;
+  --text-label--line-height: 24px;
+  --text-label--font-weight: 600;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-small--font-weight: 500;
+  --font-weight-strong: 700;
+
+  /* Spacing */
+  --spacing-space-2xs: 4px;
+  --spacing-space-xs: 8px;
+  --spacing-space-sm: 12px;
+  --spacing-space-md: 16px;
+  --spacing-space-lg: 24px;
+  --spacing-space-xl: 32px;
+  --spacing-space-2xl: 48px;
+  --spacing-space-3xl: 64px;
+  --spacing-layout-page-margin: 16px;
+  --spacing-layout-panel-padding: 24px;
+  --spacing-layout-section-gap: 16px;
+
+  /* Sizes */
+  --spacing-size-project-image: 144px;
+  --spacing-size-featured-image-width: 640px;
+  --spacing-size-featured-image-height: 320px;
+  --spacing-size-panel-image: 156px;
+  --spacing-size-project-panel: 1120px;
+  --spacing-size-panel-media: 400px;
+  --spacing-size-date-column: 200px;
+  --spacing-size-skill-column: 240px;
+  --spacing-size-number-box: 40px;
+  --spacing-size-timeline-dot: 12px;
+  --spacing-size-timeline-line: 2px;
+  --spacing-size-control: 48px;
+  --spacing-size-glass-stack: 225px;
+  --container-content: 1280px;
+
+  /* Radius */
+  --radius-small: 12px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-xlarge: 36px;
+
+  /* Glass and shadow */
+  --shadow-panel-glass: 0 20px 48px #3a3f7a1a;
+  --shadow-card-glass: 0 8px 24px #3a3f7a14;
+  --shadow-control: 0 4px 12px #3a3f7a1f;
+  --blur-panel-glass: 32px;
+  --blur-card-glass: 24px;
+  --blur-glow: 120px;
+
+  /* Motion */
+  --ease-out: ease-out;
+}
+
+:root {
+  --border-width: 1px;
+  --border-focus-width: 3px;
+  --motion-quick: 150ms;
+  --motion-gentle: 300ms;
+
+  /* Liquid glass: rim light on the top-left and bottom-right edges, a soft inner glow. */
+  --liquid-rim: inset 1px 1px 0 #ffffffcc, inset -1px -1px 0 #ffffff59, inset 0 0 16px #ffffff26;
+  --liquid-rim-hover: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #ffffff99, inset 0 0 24px #ffffff4d;
+  --liquid-saturate: 180%;
+  --liquid-lens-scale: 1.05;
+}
+
+/* Desktop values, from 1024 px. */
+@media (width >= 64rem) {
+  :root {
+    --text-display: 76px;
+    --text-display--line-height: 80px;
+    --text-heading: 44px;
+    --text-heading--line-height: 52px;
+    --text-role: 38px;
+    --text-role--line-height: 44px;
+    --text-body-large: 19px;
+    --spacing-layout-page-margin: 80px;
+    --spacing-layout-panel-padding: 64px;
+    --spacing-layout-section-gap: 24px;
+    --spacing-size-project-image: 268px;
+    --spacing-size-panel-image: 200px;
+    --spacing-size-glass-stack: 450px;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    /* Room for the sticky navigation card, plus a gap, above a section heading. */
+    scroll-padding-top: calc(
+      var(--spacing-size-control) + var(--spacing-space-sm) * 2 + var(--spacing-space-md) * 2
+    );
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background-image: linear-gradient(
+      to bottom right,
+      var(--color-background-start),
+      var(--color-background-end)
+    );
+    color: var(--color-text-primary);
+  }
+
+  dialog::backdrop {
+    background-color: var(--color-background-overlay);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+/*
+ * Liquid glass, in three sizes. Each sets the edge, rim light, blur and shadow.
+ * Background color and corner radius come from classes on the element.
+ */
+@utility liquid-panel {
+  border: var(--border-width) solid var(--color-border-glass);
+  box-shadow: var(--liquid-rim), var(--shadow-panel-glass);
+  backdrop-filter: blur(var(--blur-panel-glass)) saturate(var(--liquid-saturate));
+}
+
+@utility liquid-card {
+  border: var(--border-width) solid var(--color-border-glass);
+  box-shadow: var(--liquid-rim), var(--shadow-card-glass);
+  backdrop-filter: blur(var(--blur-card-glass)) saturate(var(--liquid-saturate));
+}
+
+@utility liquid-control {
+  border: var(--border-width) solid var(--color-border-glass);
+  box-shadow: var(--liquid-rim), var(--shadow-control);
+  backdrop-filter: blur(var(--blur-card-glass)) saturate(var(--liquid-saturate));
+}
+
+/* Stronger edge for the main button: the bright rim and a deeper shadow at rest. */
+@utility liquid-control-strong {
+  border: var(--border-width) solid var(--color-border-glass);
+  box-shadow: var(--liquid-rim-hover), var(--shadow-card-glass);
+  backdrop-filter: blur(var(--blur-card-glass)) saturate(var(--liquid-saturate));
+}
+
+/* Hover for small parts: the glass swells like a lens and the rim brightens. */
+@utility liquid-lens {
+  &:hover {
+    scale: var(--liquid-lens-scale);
+    box-shadow: var(--liquid-rim-hover), var(--shadow-card-glass);
+  }
+}
+
+/* Hover for cards: the glass lifts, clears and the rim brightens. */
+@utility liquid-lift {
+  &:hover {
+    background-color: var(--color-surface-control);
+    box-shadow: var(--liquid-rim-hover), var(--shadow-panel-glass);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 calc(var(--spacing-space-2xs) * -1);
+    }
+  }
+}
+
+/* Hover for plain links: a glass pill appears behind the text. */
+@utility liquid-pill {
+  border: var(--border-width) solid transparent;
+
+  &:hover {
+    background-color: var(--color-surface-card);
+    border-color: var(--color-border-glass);
+    box-shadow: var(--liquid-rim-hover), var(--shadow-control);
+    backdrop-filter: blur(var(--blur-card-glass)) saturate(var(--liquid-saturate));
+  }
+}
+
+@utility border-divider {
+  border-color: var(--color-border-divider);
+  border-width: 0;
+  border-top-width: var(--border-width);
+}
+
+/* Keyboard focus ring, outside the element. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: var(--border-focus-width) solid var(--color-border-focus);
+    outline-offset: var(--border-width);
+  }
+}
+
+@utility transition-quick {
+  transition-property: color, background-color, border-color, box-shadow, translate, scale;
+  transition-duration: var(--motion-quick);
+  transition-timing-function: var(--ease-out);
+}
+
+@utility text-gradient-role {
+  background-image: linear-gradient(
+    to right,
+    var(--color-gradient-start),
+    var(--color-gradient-end)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+/* Project panel size: the screen minus a margin, up to the panel width. */
+@utility dialog-panel {
+  width: min(100% - var(--spacing-space-md) * 2, var(--spacing-size-project-panel));
+  max-width: none;
+  max-height: calc(100dvh - var(--spacing-space-md) * 2);
+}
+
+/* Diagram row: marker, label, then a bar that takes the remaining width. */
+@utility grid-cols-diagram-row {
+  grid-template-columns: auto auto 1fr;
+}
