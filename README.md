@@ -1,6 +1,6 @@
 # Personal Website
 
-The personal website of Muhammad Ismail Hasan, a full-stack developer in East Java, Indonesia. It is a single page with my projects, experience, skills, education and contact details.
+The personal website of Ismail Hasan, a full-stack developer in East Java, Indonesia. It is a single page with my projects, experience, skills, education and contact details.
 
 **Status:** The design is approved and the first version of the website is built.
 
