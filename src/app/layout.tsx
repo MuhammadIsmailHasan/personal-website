@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name}, ${profile.role}`,
+  title: `${profile.name} | ${profile.role}`,
   description: profile.summary,
 };
 
