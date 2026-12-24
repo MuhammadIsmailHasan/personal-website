@@ -126,7 +126,7 @@ export const projects: Project[] = [
       alt: "RevoShop home page with the headline Everything You Need, One Cart and a Start shopping button.",
     },
     links: [
-      { label: "Live demo", href: "https://ismail-shop-ten.vercel.app" },
+      { label: "Live demo", href: "https://revoshop.ismailhasan.my.id" },
       { label: "Frontend code", href: "https://github.com/MuhammadIsmailHasan/revoshop-ecommerce-frontend" },
       { label: "Backend code", href: "https://github.com/MuhammadIsmailHasan/revoshop-ecommerce-backend" },
     ],
